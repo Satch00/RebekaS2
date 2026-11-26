@@ -1,0 +1,323 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uma pergunta</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Dancing+Script&family=Great+Vibes&family=Parisienne&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #100d12;
+  --card: #19141c;
+  --accent: #c69aa8;
+  --accent2: #e4c5d0;
+  --text: #f3e9ed;
+  --muted: #a99ba5;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background:
+    radial-gradient(ellipse at 20% 20%, #39233055, transparent 55%),
+    radial-gradient(ellipse at 80% 80%, #29203955, transparent 55%),
+    var(--bg);
+  color: var(--text);
+  font-family: 'Cormorant Garamond', serif;
+  overflow-x: hidden;
+}
+
+.particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: #c69aa8;
+  border-radius: 50%;
+  opacity: 0.2;
+  animation: float 8s infinite ease-in-out;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.15;
+  }
+  50% {
+    transform: translateY(-35px);
+    opacity: 0.5;
+  }
+}
+
+.card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 500px;
+  padding: 50px 35px;
+  border: 1px solid #ffffff12;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #211923, #151118);
+  box-shadow: 0 25px 80px #00000050;
+  text-align: center;
+  animation: appear 1s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ornament {
+  color: var(--accent);
+  font-size: 22px;
+  letter-spacing: 10px;
+  margin-bottom: 25px;
+}
+
+.small-title {
+  font-family: 'Parisienne', cursive;
+  font-size: 28px;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.question {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(36px, 8vw, 52px);
+  line-height: 1.2;
+  font-weight: normal;
+  margin-bottom: 20px;
+}
+
+.description {
+  color: var(--muted);
+  font-size: 20px;
+  margin-bottom: 30px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 150px;
+  padding: 18px;
+  border: 1px solid #ffffff20;
+  border-radius: 14px;
+  background: #ffffff06;
+  color: var(--text);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 21px;
+  resize: vertical;
+  outline: none;
+  transition: 0.3s;
+}
+
+textarea:focus {
+  border-color: var(--accent);
+  background: #ffffff09;
+}
+
+textarea::placeholder {
+  color: #8c7d87;
+}
+
+button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 50px;
+  border: 1px solid #c69aa855;
+  background: linear-gradient(135deg, #b48395, #805d73);
+  color: #fff;
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px #b4839533;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+  transform: none;
+}
+
+.status {
+  margin-top: 20px;
+  font-size: 19px;
+  min-height: 25px;
+}
+
+.footer {
+  margin-top: 30px;
+  color: #827580;
+  font-size: 16px;
+  font-style: italic;
+}
+
+@media(max-width: 480px) {
+  .card {
+    padding: 35px 23px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="particles" id="particles"></div>
+
+<div class="card">
+
+  <div class="ornament">✦ · ✦ · ✦</div>
+
+  <div class="small-title">Uma pequena pergunta</div>
+
+  <h1 class="question" id="question">
+    Se pudesse me dizer algo, o que seria?
+  </h1>
+
+  <p class="description">
+    Escreva o que vier à sua mente.
+  </p>
+
+  <form id="form">
+    <textarea
+      id="answer"
+      placeholder="Escreva aqui..."
+      required
+      maxlength="5000"
+    ></textarea>
+
+    <button id="send" type="submit">
+      Enviar resposta
+    </button>
+  </form>
+
+  <div class="status" id="status"></div>
+
+  <div class="footer">
+    Apenas uma pergunta, sem pressa.
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
+/* =====================================
+   CONFIGURAÇÃO
+===================================== */
+
+// EmailJS
+const PUBLIC_KEY = "SUA_PUBLIC_KEY";
+const SERVICE_ID = "SEU_SERVICE_ID";
+const TEMPLATE_ID = "SEU_TEMPLATE_ID";
+
+// Personalização
+const PERGUNTA = "Se pudesse me dizer algo, o que seria?";
+
+// Inicialização
+emailjs.init({
+  publicKey: PUBLIC_KEY
+});
+
+/* =====================================
+   SITE
+===================================== */
+
+document.getElementById("question").textContent = PERGUNTA;
+
+const form = document.getElementById("form");
+const answer = document.getElementById("answer");
+const button = document.getElementById("send");
+const status = document.getElementById("status");
+
+form.addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const resposta = answer.value.trim();
+
+  if (!resposta) return;
+
+  button.disabled = true;
+  button.textContent = "Enviando...";
+  status.textContent = "";
+
+  try {
+    await emailjs.send(SERVICE_ID, TEMPLATE_ID, {
+      pergunta: PERGUNTA,
+      resposta: resposta,
+      data_envio: new Date().toLocaleString("pt-BR")
+    });
+
+    status.textContent = "Resposta enviada com sucesso.";
+    status.style.color = "#c4a5b5";
+
+    answer.value = "";
+    button.textContent = "Enviado";
+
+  } catch (error) {
+    console.error(error);
+
+    status.textContent = "Não foi possível enviar. Tente novamente.";
+    status.style.color = "#ff8e8e";
+
+    button.disabled = false;
+    button.textContent = "Enviar resposta";
+  }
+});
+
+/* =====================================
+   PARTICULAS
+===================================== */
+
+const particleContainer = document.getElementById("particles");
+
+for (let i = 0; i < 35; i++) {
+  const particle = document.createElement("div");
+
+  particle.className = "particle";
+
+  particle.style.left = Math.random() * 100 + "%";
+  particle.style.top = Math.random() * 100 + "%";
+  particle.style.animationDelay = Math.random() * 8 + "s";
+  particle.style.animationDuration = (5 + Math.random() * 8) + "s";
+
+  particleContainer.appendChild(particle);
+}
+</script>
+
+</body>
+</html>
